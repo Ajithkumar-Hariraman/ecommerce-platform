@@ -12,6 +12,7 @@ import { Orders, OrderDetails } from "./commerce/Orders";
 import { Account, SignIn } from "./commerce/Account";
 import { AdminCatalog, AdminDashboard, AdminLayout } from "./commerce/Admin";
 import { CheckoutSection } from "./features/checkout/CheckoutSection";
+import { AiAssistantWidget } from "./components/AiAssistantWidget";
 function Gate({
   children,
   permission,
@@ -214,6 +215,7 @@ export default function App() {
   }, []);
   return (
     <CartProvider>
+      <AiAssistantWidget />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
