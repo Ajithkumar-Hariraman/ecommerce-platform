@@ -6,10 +6,10 @@ Staff can maintain the catalog and track orders. The system handles repeated
 payment callbacks and retries background delivery so an email failure does not
 undo a paid order.
 
-| Customer | Administrator |
-| --- | --- |
-| Browse products, inspect details, manage a persistent cart, and check out | Manage categories, prices, stock, images and product status, and import products by CSV |
-| Sign in with Keycloak, view owned orders, download invoice and receipt PDFs, and track read/unread notifications | Access role-scoped catalog and order views |
+| Customer                                                                                                         | Administrator                                                                           |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Browse products, inspect details, manage a persistent cart, and check out                                        | Manage categories, prices, stock, images and product status, and import products by CSV |
+| Sign in with Keycloak, view owned orders, download invoice and receipt PDFs, and track read/unread notifications | Access role-scoped catalog and order views                                              |
 
 ## Architecture
 
@@ -61,8 +61,8 @@ demo accounts.
 
 ![Local storefront with sample products](docs/screenshots/storefront.png)
 
-| Shopping | Checkout and follow-up | Operations |
-| --- | --- | --- |
+| Shopping                                                                                   | Checkout and follow-up                                                                                                                  | Operations                                                      |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | [Product details](docs/screenshots/product-detail.png) · [Cart](docs/screenshots/cart.png) | [Checkout](docs/screenshots/checkout.png) · [Orders](docs/screenshots/orders.png) · [Notifications](docs/screenshots/notifications.png) | [Administrator dashboard](docs/screenshots/admin-dashboard.png) |
 
 ## Testing and CI/CD
@@ -89,3 +89,11 @@ workflows are separate. [Verification results and CI reproduction](docs/recruite
 - The simulator supports local success and failure without real charges. Actual Razorpay Test Mode capture and Razorpay-delivered public HTTPS webhook verification are pending. [Razorpay configuration](docs/milestone-2a-razorpay.md)
 - Mailpit confirms local SMTP acceptance. Ambiguous external acceptance requires reconciliation by stable Message-ID before any replay. [SMTP reconciliation](docs/milestone-3-reliability-security.md#payment-and-delivery-reliability)
 - Compose is a loopback development stack with HTTP and a single Kafka broker. See the [showcase report](docs/recruiter-showcase.md) for Kafka timing evidence, hosted CI status and remaining release gates.
+
+## AI Shopping Assistant Integration
+
+- Embedded the standalone **Commerce Copilot** widget (`<AiAssistantWidget />`) into `apps/web` (`clientId: "ecommerce-demo"`) with zero changes to `apps/api`, database schemas, ports (`8088`), or Keycloak auth.
+- Connects live to `/api/v1/storefront/products` and `/api/v1/categories` for real-time product discovery while enforcing login guardrails on `/api/v1/orders`.
+- Configured via `VITE_AI_WIDGET_URL` at build time so environments can point to local preview (`http://localhost:4173`) or a cloud CDN.
+
+![Embedded AI Shopping Assistant](docs/screenshots/storefront-copilot.png)
